@@ -1,0 +1,13 @@
+App(
+    appid="rf_jammer",
+    name="RF Jammer",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="rf_jammer_app",
+    requires=["gui", "subghz", "furi", "power"],
+    stack_size=2 * 1024,
+    fap_category="Sub-GHz",
+    fap_version="1.0",
+    fap_author="Sacriphanius",
+    fap_description="Premium RF Jammer & Analyzer with Hopping support",
+    fap_icon="icons/rf_jammer_10px.png",
+)
