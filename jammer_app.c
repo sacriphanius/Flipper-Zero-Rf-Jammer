@@ -441,6 +441,12 @@ int32_t rf_jammer_app(void* p) {
 
     while(app->running) {
         if(furi_message_queue_get(app->event_queue, &event, 10) == FuriStatusOk) {
+            if(event.type == InputTypeRelease && app->show_manual_popup && app->manual_tx_running) {
+                if(event.key == InputKeyUp || event.key == InputKeyDown) {
+                    jammer_start_tx(app, app->manual_frequency);
+                }
+            }
+
             if(event.type == InputTypeShort || event.type == InputTypeLong || event.type == InputTypeRepeat) {
                 if(app->show_manual_popup) {
                     if(event.key == InputKeyBack) {
@@ -472,8 +478,6 @@ int32_t rf_jammer_app(void* p) {
 
                         if(event.key == InputKeyUp) app->manual_frequency += step;
                         else app->manual_frequency -= step;
-
-                        if(app->manual_tx_running) jammer_start_tx(app, app->manual_frequency);
                     } else if(event.key == InputKeyLeft) {
                         if(app->manual_cursor > 0) app->manual_cursor--;
                     } else if(event.key == InputKeyRight) {
